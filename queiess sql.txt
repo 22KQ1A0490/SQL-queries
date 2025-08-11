@@ -1,0 +1,50 @@
+1.retrieve all columns for every employee.
+SELECT * FROM employees;
+2.get only first name and last name and salary of all  employee 
+SELECT first_name, last_name, salary FROM employees;
+3.list employees hired after 2020 January 1
+SELECT * FROM employees
+WHERE hire_date > '2020-01-01';
+4.delete all employee who were hired before 2015-01-01 
+DELETE FROM employees
+WHERE hire_date < '2015-01-01';
+5.display the names and salary of employee who earn more than 30000.
+SELECT first_name, last_name, salary
+FROM employees
+WHERE salary > 30000;
+6.insertion
+insert into course(id,name,marks,branch)
+values(1,"abc",98,"ece");
+7.list employee who earn more than avg salary
+SELECT *
+FROM employee1
+WHERE empsal > (SELECT AVG(empsal) FROM employee1);
+8.min
+SELECT *
+FROM employee1
+WHERE empsal > (SELECT MIN(empsal) FROM employee1);
+9/max
+SELECT *
+FROM employee1
+WHERE empsal > (SELECT MAX(empsal) FROM employee1);
+10. Count how many employees work in each department
+sql
+Copy code
+SELECT department, COUNT(*) AS total_employees
+FROM employees
+GROUP BY department;
+11.Find total salary paid in each department
+
+sql
+Copy code
+SELECT department, SUM(empsal) AS total_salary
+FROM employees
+GROUP BY department;
+
+12.Query: Join employees with departments to show full department name
+sql
+Copy code
+SELECT e.empid, e.empname, d.dept_name
+FROM employees e
+JOIN departments d ON e.department = d.dept_id;
+
